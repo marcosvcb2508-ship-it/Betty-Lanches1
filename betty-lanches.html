@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Betty Lanches</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #F5831F;
+    --orange-dark: #D96A0A;
+    --red: #C0282A;
+    --yellow: #FFD236;
+    --cream: #FFF8EE;
+    --dark: #1A0A00;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--red);
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+  }
+
+  nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 20px;
+    transition: background 0.2s;
+  }
+
+  nav a:hover { background: rgba(255,255,255,0.2); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--red) 0%, var(--orange) 50%, var(--yellow) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 24px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 70% 30%, rgba(255,255,255,0.12) 0%, transparent 60%);
+  }
+
+  .hero-dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.15) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .logo-container {
+    animation: pop-in 0.8s cubic-bezier(0.34,1.56,0.64,1) both;
+    position: relative;
+    z-index: 1;
+  }
+
+  .logo-container img {
+    width: 200px;
+    filter: drop-shadow(0 8px 24px rgba(0,0,0,0.4));
+  }
+
+  .hero-tagline {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-top: 20px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.95;
+    position: relative;
+    z-index: 1;
+    animation: fade-up 0.8s 0.3s both;
+  }
+
+  .hero-sub {
+    color: rgba(255,255,255,0.85);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 8px;
+    position: relative;
+    z-index: 1;
+    animation: fade-up 0.8s 0.5s both;
+  }
+
+  .hero-badges {
+    display: flex;
+    gap: 10px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    animation: fade-up 0.8s 0.7s both;
+  }
+
+  .badge {
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+
+  .scroll-arrow {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: bounce 1.5s infinite;
+    z-index: 1;
+    font-size: 1.6rem;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 64px 24px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Pacifico', cursive;
+    font-size: 2rem;
+    color: var(--orange-dark);
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+
+  /* EMPREENDEDORA */
+  #empreendedora {
+    background: white;
+    border-radius: 24px;
+    padding: 40px 28px;
+    margin: 0 16px;
+    max-width: 568px;
+    margin: 0 auto 0;
+    box-shadow: 0 8px 40px rgba(245,131,31,0.12);
+  }
+
+  .profile-card {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 20px;
+  }
+
+  .profile-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--orange), var(--red));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(245,131,31,0.4);
+  }
+
+  .profile-info h3 {
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: var(--dark);
+  }
+
+  .profile-info p {
+    font-size: 0.85rem;
+    color: #888;
+    font-weight: 600;
+  }
+
+  .mei-tag {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--dark);
+    font-size: 0.72rem;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 10px;
+    margin-top: 4px;
+  }
+
+  .bio-text {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #444;
+  }
+
+  /* MISSÃO VISÃO VALORES */
+  .mvv-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 8px;
+  }
+
+  .mvv-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    border-left: 5px solid var(--orange);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  }
+
+  .mvv-card h4 {
+    font-size: 0.7rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--orange-dark);
+    margin-bottom: 6px;
+  }
+
+  .mvv-card p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #444;
+  }
+
+  /* TIMELINE */
+  #historia { padding-top: 0; }
+
+  .timeline {
+    position: relative;
+    margin-top: 12px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--orange), var(--red));
+    border-radius: 2px;
+  }
+
+  .tl-item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 28px;
+    animation: fade-left 0.6s both;
+  }
+
+  .tl-dot {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--orange);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(245,131,31,0.4);
+    position: relative;
+    z-index: 1;
+  }
+
+  .tl-content {
+    background: white;
+    border-radius: 16px;
+    padding: 16px 18px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    flex: 1;
+  }
+
+  .tl-year {
+    font-size: 0.7rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--orange-dark);
+    margin-bottom: 4px;
+  }
+
+  .tl-text {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: #444;
+  }
+
+  /* CARDAPIO */
+  #cardapio { background: linear-gradient(135deg, var(--red), var(--orange-dark)); border-radius: 24px; padding: 40px 24px; }
+  #cardapio .section-title { color: white; }
+  #cardapio .section-label { background: rgba(255,255,255,0.2); }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .menu-item {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 16px;
+    padding: 16px 14px;
+    text-align: center;
+    color: white;
+    transition: transform 0.2s;
+  }
+
+  .menu-item:hover { transform: scale(1.04); }
+
+  .menu-emoji { font-size: 2rem; margin-bottom: 6px; }
+  .menu-name { font-size: 0.82rem; font-weight: 800; }
+  .menu-note { font-size: 0.72rem; opacity: 0.8; margin-top: 2px; }
+
+  /* REDES */
+  .social-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 12px;
+  }
+
+  .social-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: white;
+    border-radius: 16px;
+    padding: 16px 20px;
+    text-decoration: none;
+    color: var(--dark);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 2px solid transparent;
+  }
+
+  .social-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(245,131,31,0.2);
+    border-color: var(--orange);
+  }
+
+  .social-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+
+  .social-name { font-weight: 900; font-size: 0.95rem; }
+  .social-handle { font-size: 0.8rem; color: #888; font-weight: 600; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 32px 24px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  footer span { color: var(--orange); }
+
+  /* DIVIDERS */
+  .wave {
+    width: 100%;
+    height: 48px;
+    background: none;
+    display: block;
+  }
+
+  /* ANIMATIONS */
+  @keyframes pop-in {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  @keyframes fade-up {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  @keyframes fade-left {
+    from { transform: translateX(-20px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(10px); }
+  }
+
+  .section-wrapper { padding: 64px 16px 0; max-width: 600px; margin: 0 auto; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero">Início</a>
+  <a href="#sobre">Quem Somos</a>
+  <a href="#timeline-sec">História</a>
+  <a href="#cardapio-sec">Cardápio</a>
+  <a href="#redes">Redes</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-dots"></div>
+  <div class="logo-container">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Placeholder_view_vector.svg/200px-Placeholder_view_vector.svg.png"
+         alt="Betty Lanches Logo"
+         onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';"
+         id="hero-logo" style="display:none;">
+    <div id="logo-fallback" style="display:flex; flex-direction:column; align-items:center;">
+      <div style="background: rgba(255,255,255,0.2); border-radius: 50%; width:160px; height:160px; display:flex; align-items:center; justify-content:center; backdrop-filter:blur(8px); border:3px solid rgba(255,255,255,0.4);">
+        <span style="font-family:'Pacifico',cursive; font-size:2.8rem; color:white; text-shadow:2px 2px 8px rgba(0,0,0,0.3);">Betty</span>
+      </div>
+      <div style="background:var(--red); color:white; font-weight:900; letter-spacing:0.15em; font-size:0.9rem; padding:8px 28px; border-radius:20px; margin-top:-16px; box-shadow:0 4px 12px rgba(0,0,0,0.3);">LANCHES</div>
+    </div>
+  </div>
+  <p class="hero-tagline">Pastéis & Lanches</p>
+  <p class="hero-sub">Desde 1996 • São Paulo, SP</p>
+  <div class="hero-badges">
+    <span class="badge">🔥 30 Anos de Sabor</span>
+    <span class="badge">🚚 Food Truck</span>
+    <span class="badge">💛 Feito com Carinho</span>
+  </div>
+  <div class="scroll-arrow">⬇️</div>
+</section>
+
+<!-- SOBRE / EMPREENDEDORA -->
+<div class="section-wrapper" id="sobre">
+  <span class="section-label">👩 Empreendedora</span>
+  <h2 class="section-title">Quem está por trás da Betty?</h2>
+  <div id="empreendedora">
+    <div class="profile-card">
+      <div class="profile-avatar">👩‍🍳</div>
+      <div class="profile-info">
+        <h3>Terezinha Aparecida</h3>
+        <p>53 anos • Fundadora</p>
+        <span class="mei-tag">MEI — Microempreendedora</span>
+      </div>
+    </div>
+    <p class="bio-text">
+      Terezinha começou a empreender aos <strong>22 anos</strong> no ramo de alimentação, com muito garra e sem medo de arriscar. Mãe de duas filhas e casada, ela construiu a Betty Lanches na raça — enfrentando fiscalização, pandemia e dificuldades financeiras sem desistir jamais. Hoje, com mais de <strong>30 anos de história</strong>, segue firme no mesmo ponto, servindo lanches com carinho e sabor inconfundível.
+    </p>
+  </div>
+</div>
+
+<!-- MISSÃO VISÃO VALORES -->
+<div class="section-wrapper" style="margin-top:40px;">
+  <span class="section-label">🎯 Identidade</span>
+  <h2 class="section-title">Missão, Visão & Valores</h2>
+  <div class="mvv-grid">
+    <div class="mvv-card">
+      <h4>🎯 Missão</h4>
+      <p>Oferecer alimentos de qualidade com rapidez, carinho e bom custo-benefício, proporcionando momentos especiais aos clientes.</p>
+    </div>
+    <div class="mvv-card" style="border-left-color: var(--red);">
+      <h4>🌟 Visão</h4>
+      <p>Crescer como empresa familiar, manter o food truck ativo e reconhecido, fidelizando clientes e atraindo novos.</p>
+    </div>
+    <div class="mvv-card" style="border-left-color: var(--yellow);">
+      <h4>💛 Valores</h4>
+      <p>Carinho com os clientes, qualidade, preço justo, rapidez no atendimento, solidariedade e valorização das memórias dos clientes.</p>
+    </div>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<div class="section-wrapper" style="margin-top:48px;" id="timeline-sec">
+  <span class="section-label">📅 Linha do Tempo</span>
+  <h2 class="section-title">Nossa História</h2>
+  <div class="timeline" id="historia">
+    <div class="tl-item">
+      <div class="tl-dot">🚗</div>
+      <div class="tl-content">
+        <div class="tl-year">26 de Janeiro de 1996 — O início</div>
+        <div class="tl-text">As atividades começaram em frente à PUC-SP, com uma <strong>Toyota Towner</strong>, sem documentação oficial. O começo de tudo!</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">🚐</div>
+      <div class="tl-content">
+        <div class="tl-year">2008 — Kangoo na estrada</div>
+        <div class="tl-text">A Towner deu lugar a uma <strong>Kangoo</strong>. Apesar das dificuldades com a fiscalização (a famosa RAPA!), a Terezinha não parou.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">🚙</div>
+      <div class="tl-content">
+        <div class="tl-year">2011–2013 — Fiat Doblò</div>
+        <div class="tl-text">Um novo veículo, o <strong>Fiat Doblò</strong>, entrou em cena e ficou até 2013, mantendo o negócio vivo.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">🚌</div>
+      <div class="tl-content">
+        <div class="tl-year">2013 — A perua reformada</div>
+        <div class="tl-text">Chegou uma perua totalmente <strong>reformada e adaptada</strong> para venda de alimentos. Muito jogo!</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">📋</div>
+      <div class="tl-content">
+        <div class="tl-year">2016 — Regularização! 🎉</div>
+        <div class="tl-text">Finalmente a <strong>licença TPU</strong> foi conquistada, regularizando o negócio. Um investimento de ~R$ 20.000 que valeu cada centavo.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">🚚</div>
+      <div class="tl-content">
+        <div class="tl-year">2019 — O caminhão dos sonhos</div>
+        <div class="tl-text">O negócio evoluiu para um <strong>caminhão food truck</strong> de verdade. Mas um mês e meio depois... chegou a pandemia. 😔</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">😷</div>
+      <div class="tl-content">
+        <div class="tl-year">2020–2021 — Pandemia</div>
+        <div class="tl-text">Dois anos de portas fechadas forçaram a devolução do caminhão por falta de pagamento. Um período difícil, mas não o fim.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">💪</div>
+      <div class="tl-content">
+        <div class="tl-year">2022 — O retorno</div>
+        <div class="tl-text">Com food trucks emprestados e muita determinação, a Betty voltou ao seu ponto enquanto buscava capital para recomeçar.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">🌟</div>
+      <div class="tl-content">
+        <div class="tl-year">2023 até hoje — Renascimento</div>
+        <div class="tl-text">Com um empréstimo bancário, foi possível adquirir um <strong>novo caminhão</strong> e montar um novo food truck. A Betty está de volta, mais forte que nunca! 🔥</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CARDÁPIO -->
+<div class="section-wrapper" style="margin-top:48px; padding-bottom:0;" id="cardapio-sec">
+  <span class="section-label">🍔 Cardápio</span>
+  <h2 class="section-title">O que temos pra você?</h2>
+</div>
+<div style="max-width:600px; margin:16px 16px 0; padding:0 0 64px;">
+  <div id="cardapio">
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="menu-emoji">🥟</div>
+        <div class="menu-name">Pastel</div>
+        <div class="menu-note">Crocante & saboroso</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-emoji">🍔</div>
+        <div class="menu-name">Lanches</div>
+        <div class="menu-note">Feitos na hora</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-emoji">🍟</div>
+        <div class="menu-name">Batata Frita</div>
+        <div class="menu-note">Crocante demais</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-emoji">🥤</div>
+        <div class="menu-name">Bebidas</div>
+        <div class="menu-note">Geladas e refrescantes</div>
+      </div>
+    </div>
+    <p style="color:rgba(255,255,255,0.8); font-size:0.8rem; text-align:center; margin-top:20px; font-weight:700;">
+      📍 Em frente à PUC-SP • Peça também pelo iFood!
+    </p>
+  </div>
+</div>
+
+<!-- REDES SOCIAIS -->
+<div class="section-wrapper" style="margin-top:0; padding-bottom:64px;" id="redes">
+  <span class="section-label">📱 Redes Sociais</span>
+  <h2 class="section-title">Nos siga!</h2>
+  <div class="social-list">
+    <a href="https://instagram.com/bettylanches" target="_blank" class="social-card">
+      <div class="social-icon" style="background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);">📸</div>
+      <div>
+        <div class="social-name">Instagram</div>
+        <div class="social-handle">@bettylanches</div>
+      </div>
+      <div style="margin-left:auto; font-size:1.2rem; color:#ccc;">›</div>
+    </a>
+    <a href="https://wa.me/5511999999999" target="_blank" class="social-card">
+      <div class="social-icon" style="background:#25D366;">💬</div>
+      <div>
+        <div class="social-name">WhatsApp</div>
+        <div class="social-handle">Faça seu pedido!</div>
+      </div>
+      <div style="margin-left:auto; font-size:1.2rem; color:#ccc;">›</div>
+    </a>
+    <a href="https://ifood.com.br" target="_blank" class="social-card">
+      <div class="social-icon" style="background:#EA1D2C;">🛵</div>
+      <div>
+        <div class="social-name">iFood</div>
+        <div class="social-handle">Delivery disponível</div>
+      </div>
+      <div style="margin-left:auto; font-size:1.2rem; color:#ccc;">›</div>
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>🍔 <span>Betty Lanches</span> — Desde 1996</p>
+  <p style="margin-top:8px;">Feito com ❤️ por quem ama o que faz</p>
+</footer>
+
+<script>
+  // Intersection Observer for timeline animations
+  const items = document.querySelectorAll('.tl-item');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        e.target.style.animationDelay = (i * 0.08) + 's';
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  items.forEach(i => obs.observe(i));
+
+  // Show logo
+  const img = document.getElementById('hero-logo');
+  if (img) {
+    // Try to load from uploads
+    img.src = '/mnt/user-data/uploads/1000060271.png';
+    img.style.display = '';
+    img.onerror = () => {
+      img.style.display = 'none';
+      document.getElementById('logo-fallback').style.display = 'flex';
+    };
+  }
+</script>
+</body>
+</html>
